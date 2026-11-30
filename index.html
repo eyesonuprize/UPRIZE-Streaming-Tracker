@@ -224,6 +224,46 @@
     font-size: 13px; color: var(--text); }
   #tip .tl { color: var(--muted); font-size: 12px; }
   #tip .tv { font-weight: 700; color: var(--accent); font-size: 15px; }
+
+  /* ---------- EP: SOOOOOOO WHAT!? ---------- */
+  .ep { position: relative; overflow: hidden; border-radius: 22px; padding: 22px 18px 20px; margin-bottom: 20px;
+    border: 3px solid #fff; color: #0d2f6b;
+    background: linear-gradient(170deg, #a6e3fb 0%, #63c3f0 55%, #3da4df 100%);
+    box-shadow: 0 12px 30px rgba(30, 127, 184, .35); }
+  .ep > * { position: relative; }
+  .ep > .ep-star { position: absolute; color: #fff; font-size: 20px; text-shadow: 0 0 10px #fff; pointer-events: none;
+    animation: epTw 2.4s ease-in-out infinite; }
+  @keyframes epTw { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.15); } }
+  .ep-pill { display: inline-block; background: #0d2f6b; color: #fff; font-weight: 800; font-size: 12px;
+    letter-spacing: .08em; padding: 5px 12px; border-radius: 999px; }
+  .ep-title { font-family: "Arial Black", "Trebuchet MS", sans-serif; font-weight: 900; text-align: center;
+    font-size: clamp(30px, 8vw, 56px); line-height: 1.05; margin: 14px 0 6px; letter-spacing: .02em; }
+  .ep-title span { text-shadow: 0 3px 0 #0d2f6b; -webkit-text-stroke: 1.5px #0d2f6b; paint-order: stroke fill; }
+  .ep-sub { text-align: center; font-weight: 800; font-size: 15px; margin-bottom: 12px; }
+  .ep-cwrap { text-align: center; margin-bottom: 12px; }
+  .ep-cta { display: inline-block; background: #1560d6; color: #fff; font-weight: 900; font-size: 18px;
+    padding: 9px 22px; border-radius: 14px; border: 3px solid #fff; box-shadow: 0 4px 0 #0b3f9a; transform: rotate(-2deg); }
+  .ep-count { display: flex; justify-content: center; gap: 8px; }
+  .ep-count > div { background: #fff; border-radius: 12px; padding: 6px 0; width: 66px; text-align: center; box-shadow: 0 3px 0 #7fbbe0; }
+  .ep-count b { display: block; font-size: 24px; color: #1560d6; }
+  .ep-count small { font-size: 11px; font-weight: 800; color: #0d2f6b; }
+  .ep-rel { display: inline-block; background: #fff; color: #1560d6; font-weight: 900; font-size: 20px; padding: 6px 16px; border-radius: 12px; }
+  .ep-tl { background: rgba(255, 255, 255, .72); border-radius: 14px; padding: 10px 14px; margin: 14px 0; }
+  .ep-tl > div { display: flex; gap: 10px; padding: 4px 0; font-size: 14px; font-weight: 700; }
+  .ep-tl time { min-width: 52px; color: #1560d6; font-weight: 900; }
+  .ep-tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .ep-tc { background: #fff; border-radius: 16px; padding: 12px 14px; box-shadow: 0 4px 0 #7fbbe0; display: flex; flex-direction: column; gap: 8px; }
+  .ep-tag { align-self: flex-start; font-size: 11px; font-weight: 900; color: #fff; background: #ff6b9d; padding: 3px 9px; border-radius: 999px; }
+  .ep-tag.b { background: #1560d6; }
+  .ep-tt { font-size: 20px; font-weight: 900; color: #0d2f6b; }
+  .ep-st { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; color: #4a6a8a; font-weight: 700; }
+  .ep-st b { display: block; font-size: 16px; color: #0d2f6b; }
+  .ep-st small { display: block; font-size: 11px; color: #1560d6; }
+  .ep-tc a { display: inline-block; margin-right: 6px; background: #1560d6; color: #fff; text-decoration: none;
+    font-weight: 800; font-size: 12px; padding: 5px 10px; border-radius: 999px; }
+  .ep-tc .off { font-size: 12px; color: #4a6a8a; font-weight: 700; }
+  @media (max-width: 640px) { .ep { padding: 16px 12px; } }
+  @media (prefers-reduced-motion: reduce) { .ep > .ep-star { animation: none; } }
 </style>
 </head>
 <body>
@@ -235,6 +275,25 @@
   </header>
 
   <div class="ticker" aria-label="Tin chạy"><div class="ticker-track" id="ticker"></div></div>
+
+  <section class="ep" id="ep" style="display:none" aria-label="1st EP SOOOOOOO WHAT!?">
+    <span class="ep-star" style="top:12px;left:7%">✦</span>
+    <span class="ep-star" style="top:22px;right:9%;animation-delay:.6s">✦</span>
+    <span class="ep-star" style="top:56%;left:3%;animation-delay:1.2s">✦</span>
+    <span class="ep-star" style="bottom:16px;right:6%;animation-delay:1.8s">✦</span>
+    <div style="text-align:center"><span class="ep-pill">1ST EP · 30.11.2026</span></div>
+    <div class="ep-title" id="epTitle"></div>
+    <div class="ep-sub">FREAKER · Ohlala · Lạc bước</div>
+    <div class="ep-cwrap"><span class="ep-cta" id="epCta"></span></div>
+    <div id="epCount"></div>
+    <div class="ep-tl">
+      <div><time>18:10</time>TikTok livestream</div>
+      <div><time>19:00</time>Phát hành trên các nền tảng số</div>
+      <div><time>19:00</time>FREAKER Official Visualizer trên YouTube SYE</div>
+      <div><time>21:00</time>Mood Video trên YouTube SYE</div>
+    </div>
+    <div class="ep-tracks" id="epTracks"></div>
+  </section>
 
   <section class="panel onair-panel">
     <div class="oa-wrap">
@@ -779,6 +838,7 @@ const RELEASES = {
   "intro-127": "2026-06-26", umbala: "2026-06-26", "chinh-la-cam-giac-nay": "2026-05-21",
   "crazy-stupid-love": "2026-06-26", "first-dance": "2026-07-02", exposure: "2026-06-26",
   "ngay-va-luon": "2026-07-02", thang: "2026-07-16", "valor-rises": "2026-06-18", "thang-rock": "2026-10-22",
+  freaker: "2026-11-30", ohlala: "2026-11-30", "lac-buoc": "2026-11-30",
 };
 const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 function tickerItems() {
@@ -835,6 +895,66 @@ function renderTicker() {
   const halfWidth = track.scrollWidth / 2;
   if (halfWidth > 0) track.style.animationDuration = Math.max(20, halfWidth / TICKER_PX_PER_SEC) + "s";
 }
+// ---------- EP ----------
+const EP_TARGET = Date.parse("2026-11-30T19:00:00+07:00"); // 19:00 ngày phát hành (GMT+7)
+const EP_PAL = ["#ffd23f", "#ff6b9d", "#ffffff", "#7dff8a", "#ffa040", "#c59bff"];
+function tickEP() {
+  const d = document.getElementById("epD");
+  if (!d) return;
+  const diff = EP_TARGET - Date.now();
+  if (diff <= 0) { renderEP(); return; }
+  const pad = n => String(n).padStart(2, "0");
+  d.textContent = Math.floor(diff / 86400000);
+  document.getElementById("epH").textContent = pad(Math.floor(diff / 3600000) % 24);
+  document.getElementById("epM").textContent = pad(Math.floor(diff / 60000) % 60);
+  document.getElementById("epS").textContent = pad(Math.floor(diff / 1000) % 60);
+}
+setInterval(tickEP, 1000);
+function renderEP() {
+  const el = document.getElementById("ep");
+  if (!el) return;
+  const eps = tracks.filter(t => t.album === "EP");
+  el.style.display = eps.length ? "" : "none";
+  if (!eps.length) return;
+  const released = Date.now() >= EP_TARGET;
+  document.getElementById("epTitle").innerHTML = [..."SOOOOOOO WHAT!?"]
+    .map((ch, i) => ch === " " ? " " : `<span style="color:${EP_PAL[i % EP_PAL.length]}">${ch}</span>`).join("");
+  document.getElementById("epCta").textContent = released ? "NGHE NGAY!" : "PRE-SAVE NOW!";
+  document.getElementById("epCount").innerHTML = released
+    ? `<div class="ep-cwrap"><span class="ep-rel">ĐÃ PHÁT HÀNH</span></div>`
+    : `<div class="ep-count"><div><b id="epD">--</b><small>NGÀY</small></div><div><b id="epH">--</b><small>GIỜ</small></div><div><b id="epM">--</b><small>PHÚT</small></div><div><b id="epS">--</b><small>GIÂY</small></div></div>`;
+  tickEP();
+
+  const dates = Object.keys(sheet.stream).sort();
+  const lastSd = dates[dates.length - 1];
+  const prevSd = dates[dates.length - 2];
+  const lastSnap = snaps[snaps.length - 1];
+  const prevSnap = snaps[snaps.length - 2];
+  const hours = lastSnap && prevSnap ? (Date.parse(lastSnap.ts) - Date.parse(prevSnap.ts)) / 3600000 : null;
+  const val = (obj, id) => obj && obj[id] != null ? obj[id] : null;
+  document.getElementById("epTracks").innerHTML = eps.map(t => {
+    const sNow = val(sheet.stream[lastSd], t.id), sPrev = val(sheet.stream[prevSd], t.id);
+    const sDelta = sNow != null && sPrev != null ? sNow - sPrev : null;
+    const yNow = val(lastSnap && lastSnap.yt, t.id), yPrev = val(prevSnap && prevSnap.yt, t.id);
+    const yRate = yNow != null && yPrev != null && hours ? (yNow - yPrev) / hours : null;
+    const isTitle = t.role === "Title";
+    const tag = isTitle ? "TITLE TRACK" : (t.role || "").toUpperCase();
+    const links = [
+      t.youtube_id ? `<a href="https://www.youtube.com/watch?v=${t.youtube_id}" target="_blank" rel="noopener">▶ YouTube</a>` : "",
+      t.spotify_url ? `<a href="${t.spotify_url}" target="_blank" rel="noopener">Spotify ↗</a>` : "",
+    ].join("");
+    return `<div class="ep-tc">
+      <span class="ep-tag${isTitle ? "" : " b"}">${tag}</span>
+      <div class="ep-tt">${t.title}</div>
+      <div class="ep-st">
+        <div>Stream Spotify<b>${fmt(sNow)}</b>${sDelta != null ? `<small>${fmtD(sDelta)} so với hôm qua</small>` : ""}</div>
+        <div>Lượt xem MV<b>${fmt(yNow)}</b>${yRate != null ? `<small>${fmtD(yRate)}/giờ</small>` : ""}</div>
+      </div>
+      ${links || '<span class="off">Link sẽ có sau khi phát hành</span>'}
+    </div>`;
+  }).join("");
+}
+
 function render() {
   renderTicker();
   renderButtons();
@@ -843,6 +963,7 @@ function render() {
   if (sheet.updated) parts.push("Sheet: " + sheet.updated.replace("T", " ").slice(0, 16));
   parts.push("Trang làm mới lúc " + new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }));
   document.getElementById("updated").textContent = parts.join(" · ");
+  renderEP();
   renderCards();
   renderRanks();
   renderPeaks();
