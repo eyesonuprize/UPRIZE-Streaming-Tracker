@@ -225,6 +225,9 @@
   #tip .tl { color: var(--muted); font-size: 12px; }
   #tip .tv { font-weight: 700; color: var(--accent); font-size: 15px; }
 
+  .logo { display: block; height: 58px; width: auto; max-width: 100%; }
+  @media (max-width: 640px) { .logo { height: 44px; } }
+
   /* ---------- EP: SOOOOOOO WHAT!? ---------- */
   .ep { position: relative; overflow: hidden; border-radius: 22px; padding: 22px 18px 20px; margin-bottom: 20px;
     border: 3px solid #fff; color: #0d2f6b;
@@ -271,7 +274,7 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>UPRIZE <span>Tracker</span></h1>
+    <h1><img class="logo" src="images/logo.png" alt="UPRIZE Tracker"></h1>
     <div class="updated" id="updated"></div>
     <button class="theme-btn" id="themeBtn" type="button"></button>
   </header>
