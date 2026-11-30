@@ -271,6 +271,10 @@
   .ep-rkl { text-align: center; margin: -4px 0 12px; font-weight: 800; font-size: 14px; color: #0d2f6b; }
   .ep-rkl span { margin: 0 10px; }
   .ep-rkl b { color: #1560d6; }
+  .ep-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .ep-board > div { background: #fff; border-radius: 14px; padding: 10px 6px; text-align: center; box-shadow: 0 3px 0 #7fbbe0; }
+  .ep-board small { display: block; font-size: 11px; font-weight: 800; color: #4a6a8a; }
+  .ep-board b { display: block; font-size: 26px; font-weight: 900; color: #1560d6; }
   .ep-rkc { text-align: left; margin: 0; font-size: 12px; color: #4a6a8a; }
   .ep-rkc span { margin: 0 10px 0 0; }
   @media (max-width: 640px) { .ep { padding: 16px 12px; } }
@@ -297,7 +301,6 @@
     <div style="text-align:center"><span class="ep-pill">1ST EP · 30.11.2026</span></div>
     <div class="ep-title" id="epTitle"></div>
     <div class="ep-sub">FREAKER · Ohlala · Lạc bước</div>
-    <div class="ep-rkl" id="epRank"></div>
     <div class="ep-cwrap"><a class="ep-cta" id="epCta" href="https://uprize.lnk.to/SOOOOOOOWHAT" target="_blank" rel="noopener"></a></div>
     <div id="epCount"></div>
     <div class="ep-tl">
@@ -306,6 +309,7 @@
       <div><time>19:00</time>FREAKER Official Visualizer trên YouTube SYE</div>
       <div><time>21:00</time>Mood Video trên YouTube SYE</div>
     </div>
+    <div class="ep-board" id="epBoard"></div>
     <div class="ep-tracks" id="epTracks"></div>
   </section>
 
@@ -959,7 +963,11 @@ function renderEP() {
     const shown = v == null ? "–" : typeof v === "number" ? "#" + v : "OUT";
     return `<span>${name.split(" ")[0]} <b>${shown}</b></span>`;
   }).join("");
-  document.getElementById("epRank").innerHTML = rkLine("ep");
+  document.getElementById("epBoard").innerHTML = Object.entries(CHARTS).map(([k, name]) => {
+    const v = lastRank(`${k}:ep`);
+    const shown = v == null ? "–" : typeof v === "number" ? "#" + v : "OUT";
+    return `<div><small>${name}</small><b>${shown}</b></div>`;
+  }).join("");
   const rd = rankDates();
   const lastR = rd.length ? sheet.ranks[rd[rd.length - 1]] : {};
   document.getElementById("epTracks").innerHTML = eps.map(t => {
