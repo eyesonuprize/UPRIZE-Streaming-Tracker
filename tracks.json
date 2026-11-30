@@ -107,6 +107,15 @@
       "youtube_id": "",
       "spotify_url": "",
       "apple_url": ""
+    },
+    {
+      "id": "ep",
+      "title": "1st EP SOOOOOOO WHAT!?",
+      "album": "EP",
+      "role": "EP",
+      "youtube_id": "",
+      "spotify_url": "",
+      "apple_url": ""
     }
   ]
 }
