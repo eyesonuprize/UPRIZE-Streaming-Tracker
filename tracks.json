@@ -80,6 +80,33 @@
       "youtube_id": "d-564VMzj-I",
       "spotify_url": "https://open.spotify.com/track/2wMj6xXQOLqPyPfOU0SmiC",
       "apple_url": ""
+    },
+    {
+      "id": "freaker",
+      "title": "FREAKER",
+      "album": "EP",
+      "role": "Title",
+      "youtube_id": "",
+      "spotify_url": "",
+      "apple_url": ""
+    },
+    {
+      "id": "ohlala",
+      "title": "Ohlala",
+      "album": "EP",
+      "role": "B-side · Mood Video",
+      "youtube_id": "",
+      "spotify_url": "",
+      "apple_url": ""
+    },
+    {
+      "id": "lac-buoc",
+      "title": "Lạc bước",
+      "album": "EP",
+      "role": "B-side · Mood Video",
+      "youtube_id": "",
+      "spotify_url": "",
+      "apple_url": ""
     }
   ]
 }
