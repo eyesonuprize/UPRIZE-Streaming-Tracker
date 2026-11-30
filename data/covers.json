@@ -44,13 +44,16 @@
   "apple": "https://i.scdn.co/image/ab67616d0000b2739465bcfb9ae7fc234407b773"
  },
  "freaker": {
-  "apple": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6a/0a/e8/6a0ae80a-79be-60d1-0fb6-349ee7965eba/196875025528.jpg/600x600bb.jpg"
+  "apple": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6a/0a/e8/6a0ae80a-79be-60d1-0fb6-349ee7965eba/196875025528.jpg/600x600bb.jpg",
+  "spotify": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0279cf3820cf0b2a925d9b2acb"
  },
  "ohlala": {
-  "apple": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6a/0a/e8/6a0ae80a-79be-60d1-0fb6-349ee7965eba/196875025528.jpg/600x600bb.jpg"
+  "apple": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6a/0a/e8/6a0ae80a-79be-60d1-0fb6-349ee7965eba/196875025528.jpg/600x600bb.jpg",
+  "spotify": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0279cf3820cf0b2a925d9b2acb"
  },
  "lac-buoc": {
-  "apple": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6a/0a/e8/6a0ae80a-79be-60d1-0fb6-349ee7965eba/196875025528.jpg/600x600bb.jpg"
+  "apple": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6a/0a/e8/6a0ae80a-79be-60d1-0fb6-349ee7965eba/196875025528.jpg/600x600bb.jpg",
+  "spotify": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0279cf3820cf0b2a925d9b2acb"
  },
  "ep": {
   "apple": null
