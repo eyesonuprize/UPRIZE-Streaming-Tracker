@@ -256,6 +256,7 @@
   .ep-tl time { min-width: 52px; color: #1560d6; font-weight: 900; }
   .ep-tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
   .ep-tc { background: #fff; border-radius: 16px; padding: 12px 14px; box-shadow: 0 4px 0 #7fbbe0; display: flex; flex-direction: column; gap: 8px; }
+  .ep-cov { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; box-shadow: 0 6px 16px rgba(13, 47, 107, .25); }
   .ep-tag { align-self: flex-start; font-size: 11px; font-weight: 900; color: #fff; background: #ff6b9d; padding: 3px 9px; border-radius: 999px; }
   .ep-tag.b { background: #1560d6; }
   .ep-tt { font-size: 20px; font-weight: 900; color: #0d2f6b; }
@@ -966,6 +967,10 @@ function renderEP() {
       const v = lastR[`${k}:${t.id}`];
       return v == null ? "–" : v === "OUT" ? "OUT" : "#" + v;
     };
+    const sNow = val(sheet.stream[lastSd], t.id), sPrev = val(sheet.stream[prevSd], t.id);
+    const sDelta = sNow != null && sPrev != null ? sNow - sPrev : null;
+    const yNow = val(lastSnap && lastSnap.yt, t.id), yPrev = val(prevSnap && prevSnap.yt, t.id);
+    const yRate = yNow != null && yPrev != null && hours ? (yNow - yPrev) / hours : null;
     const isTitle = t.role === "Title";
     const tag = isTitle ? "TITLE TRACK" : (t.role || "").toUpperCase();
     const links = [
@@ -973,12 +978,16 @@ function renderEP() {
       t.spotify_url ? `<a href="${t.spotify_url}" target="_blank" rel="noopener">Spotify ↗</a>` : "",
     ].join("");
     return `<div class="ep-tc">
+      <img class="ep-cov" src="${coverOf(t.id) || "images/ep-cover.jpg"}" alt="Bìa ${t.title}">
       <span class="ep-tag${isTitle ? "" : " b"}">${tag}</span>
       <div class="ep-tt">${t.title}</div>
       <div class="ep-rk">
         ${Object.entries(CHARTS).map(([k, name]) => `<div>${name}<b>${rank(k)}</b></div>`).join("")}
       </div>
-      <div class="ep-rkl ep-rkc">${rkLine(t.id)}</div>
+      <div class="ep-st">
+        <div>Stream Spotify<b>${fmt(sNow)}</b>${sDelta != null ? `<small>${fmtD(sDelta)} so với hôm qua</small>` : ""}</div>
+        <div>Lượt xem MV<b>${fmt(yNow)}</b>${yRate != null ? `<small>${fmtD(yRate)} trong 1 giờ</small>` : ""}</div>
+      </div>
       ${links || '<span class="off">Link sẽ có sau khi phát hành</span>'}
     </div>`;
   }).join("");
