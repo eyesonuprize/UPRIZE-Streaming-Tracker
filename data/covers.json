@@ -42,5 +42,17 @@
  "thang-rock": {
   "spotify": "https://i.scdn.co/image/ab67616d0000b2739465bcfb9ae7fc234407b773",
   "apple": "https://i.scdn.co/image/ab67616d0000b2739465bcfb9ae7fc234407b773"
+ },
+ "freaker": {
+  "apple": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6a/0a/e8/6a0ae80a-79be-60d1-0fb6-349ee7965eba/196875025528.jpg/600x600bb.jpg"
+ },
+ "ohlala": {
+  "apple": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6a/0a/e8/6a0ae80a-79be-60d1-0fb6-349ee7965eba/196875025528.jpg/600x600bb.jpg"
+ },
+ "lac-buoc": {
+  "apple": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6a/0a/e8/6a0ae80a-79be-60d1-0fb6-349ee7965eba/196875025528.jpg/600x600bb.jpg"
+ },
+ "ep": {
+  "apple": null
  }
 }
