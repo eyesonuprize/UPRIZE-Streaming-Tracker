@@ -706,6 +706,7 @@ function renderRanks() {
   }).join("");
 }
 function coverOf(id) {
+  if (id === "ep") return "images/ep-cover.png"; // bìa EP do chủ trang cung cấp
   const c = covers[id] || {};
   return c.spotify || c.apple || null;
 }
