@@ -838,7 +838,7 @@ const RELEASES = {
   "intro-127": "2026-06-26", umbala: "2026-06-26", "chinh-la-cam-giac-nay": "2026-05-21",
   "crazy-stupid-love": "2026-06-26", "first-dance": "2026-07-02", exposure: "2026-06-26",
   "ngay-va-luon": "2026-07-02", thang: "2026-07-16", "valor-rises": "2026-06-18", "thang-rock": "2026-10-22",
-  freaker: "2026-11-30", ohlala: "2026-11-30", "lac-buoc": "2026-11-30",
+  freaker: "2026-11-30", ohlala: "2026-11-30", "lac-buoc": "2026-11-30", ep: "2026-11-30",
 };
 const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 function tickerItems() {
@@ -913,7 +913,7 @@ setInterval(tickEP, 1000);
 function renderEP() {
   const el = document.getElementById("ep");
   if (!el) return;
-  const eps = tracks.filter(t => t.album === "EP");
+  const eps = tracks.filter(t => t.album === "EP" && t.role !== "EP"); // thẻ bài (không gồm dòng EP)
   el.style.display = eps.length ? "" : "none";
   if (!eps.length) return;
   const released = Date.now() >= EP_TARGET;
