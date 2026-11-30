@@ -262,9 +262,16 @@
   .ep-st { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; color: #4a6a8a; font-weight: 700; }
   .ep-st b { display: block; font-size: 16px; color: #0d2f6b; }
   .ep-st small { display: block; font-size: 11px; color: #1560d6; }
+  .ep-rk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: 11px; color: #4a6a8a; font-weight: 700; }
+  .ep-rk b { display: block; font-size: 17px; color: #0d2f6b; }
   .ep-tc a { display: inline-block; margin-right: 6px; background: #1560d6; color: #fff; text-decoration: none;
     font-weight: 800; font-size: 12px; padding: 5px 10px; border-radius: 999px; }
   .ep-tc .off { font-size: 12px; color: #4a6a8a; font-weight: 700; }
+  .ep-rkl { text-align: center; margin: -4px 0 12px; font-weight: 800; font-size: 14px; color: #0d2f6b; }
+  .ep-rkl span { margin: 0 10px; }
+  .ep-rkl b { color: #1560d6; }
+  .ep-rkc { text-align: left; margin: 0; font-size: 12px; color: #4a6a8a; }
+  .ep-rkc span { margin: 0 10px 0 0; }
   @media (max-width: 640px) { .ep { padding: 16px 12px; } }
   @media (prefers-reduced-motion: reduce) { .ep > .ep-star { animation: none; } }
 </style>
@@ -289,6 +296,7 @@
     <div style="text-align:center"><span class="ep-pill">1ST EP · 30.11.2026</span></div>
     <div class="ep-title" id="epTitle"></div>
     <div class="ep-sub">FREAKER · Ohlala · Lạc bước</div>
+    <div class="ep-rkl" id="epRank"></div>
     <div class="ep-cwrap"><a class="ep-cta" id="epCta" href="https://uprize.lnk.to/SOOOOOOOWHAT" target="_blank" rel="noopener"></a></div>
     <div id="epCount"></div>
     <div class="ep-tl">
@@ -938,11 +946,26 @@ function renderEP() {
   const prevSnap = snaps[snaps.length - 2];
   const hours = lastSnap && prevSnap ? (Date.parse(lastSnap.ts) - Date.parse(prevSnap.ts)) / 3600000 : null;
   const val = (obj, id) => obj && obj[id] != null ? obj[id] : null;
+  // Thứ hạng mới nhất của bài (hoặc EP) trên 3 bảng xếp hạng
+  const rdates = rankDates();
+  const lastRank = key => {
+    const d = rdates[rdates.length - 1];
+    const v = d ? sheet.ranks[d][key] : undefined;
+    return v == null ? null : v;
+  };
+  const rkLine = id => Object.entries(CHARTS).map(([k, name]) => {
+    const v = lastRank(`${k}:${id}`);
+    const shown = v == null ? "–" : typeof v === "number" ? "#" + v : "OUT";
+    return `<span>${name.split(" ")[0]} <b>${shown}</b></span>`;
+  }).join("");
+  document.getElementById("epRank").innerHTML = rkLine("ep");
+  const rd = rankDates();
+  const lastR = rd.length ? sheet.ranks[rd[rd.length - 1]] : {};
   document.getElementById("epTracks").innerHTML = eps.map(t => {
-    const sNow = val(sheet.stream[lastSd], t.id), sPrev = val(sheet.stream[prevSd], t.id);
-    const sDelta = sNow != null && sPrev != null ? sNow - sPrev : null;
-    const yNow = val(lastSnap && lastSnap.yt, t.id), yPrev = val(prevSnap && prevSnap.yt, t.id);
-    const yRate = yNow != null && yPrev != null && hours ? (yNow - yPrev) / hours : null;
+    const rank = k => {
+      const v = lastR[`${k}:${t.id}`];
+      return v == null ? "–" : v === "OUT" ? "OUT" : "#" + v;
+    };
     const isTitle = t.role === "Title";
     const tag = isTitle ? "TITLE TRACK" : (t.role || "").toUpperCase();
     const links = [
@@ -952,10 +975,10 @@ function renderEP() {
     return `<div class="ep-tc">
       <span class="ep-tag${isTitle ? "" : " b"}">${tag}</span>
       <div class="ep-tt">${t.title}</div>
-      <div class="ep-st">
-        <div>Stream Spotify<b>${fmt(sNow)}</b>${sDelta != null ? `<small>${fmtD(sDelta)} so với hôm qua</small>` : ""}</div>
-        <div>Lượt xem MV<b>${fmt(yNow)}</b>${yRate != null ? `<small>${fmtD(yRate)}/giờ</small>` : ""}</div>
+      <div class="ep-rk">
+        ${Object.entries(CHARTS).map(([k, name]) => `<div>${name}<b>${rank(k)}</b></div>`).join("")}
       </div>
+      <div class="ep-rkl ep-rkc">${rkLine(t.id)}</div>
       ${links || '<span class="off">Link sẽ có sau khi phát hành</span>'}
     </div>`;
   }).join("");
