@@ -858,7 +858,7 @@ function tickerItems() {
   const out = [];
   const dmy = d => d.slice(8, 10) + "/" + d.slice(5, 7);
   const sd0 = Object.keys(sheet.stream).sort();
-  const ref = sd0.length ? sd0[sd0.length - 1] : new Date().toISOString().slice(0, 10);
+  const ref = todayISO(); // tính đến hôm nay (giờ Việt Nam), không phụ thuộc sheet đã nhập tới đâu
   const ds = rankDates();
   const sd = Object.keys(sheet.stream).sort();
   // Thứ hạng hiện tại của album
@@ -896,6 +896,51 @@ function tickerItems() {
     const best = s.reduce((a, b) => (b.v < a.v ? b : a));
     out.push(`Album THĂNG hạng cao nhất ${name}: <b>#${best.v}</b> (${dmy(best.date)})`);
   });
+  // Mốc kế tiếp: còn bao nhiêu để chạm mốc, ước tính theo tốc độ gần nhất
+  const MILESTONES = [1e6, 2e6, 3e6, 4e6, 5e6, 6e6, 7e6, 8e6, 9e6, 1e7, 1.5e7, 2e7, 3e7, 5e7, 1e8];
+  const nextMs = n => MILESTONES.find(m => m > n);
+  const allIds = idsFor("all");
+  if (snaps.length) {
+    const last = snaps[snaps.length - 1];
+    const lastT = Date.parse(last.ts);
+    const cur = sumOf(last.yt, allIds);
+    const target = cur ? nextMs(cur) : null;
+    const old = [...snaps].reverse().find(s => lastT - Date.parse(s.ts) >= 22 * 3600000);
+    if (target && old) {
+      const perDay = (cur - sumOf(old.yt, allIds)) / ((lastT - Date.parse(old.ts)) / 86400000);
+      const days = perDay > 0 ? Math.ceil((target - cur) / perDay) : null;
+      out.push(`Còn <b>${fmt(target - cur)}</b> lượt xem MV nữa để chạm <b>${fmt(target)}</b>${days ? ` (ước tính ~${days} ngày)` : ""}`);
+    }
+  }
+  if (sd.length >= 2) {
+    const lastD = sd[sd.length - 1], prevD = sd[sd.length - 2];
+    const curS = sumOf(sheet.stream[lastD], allIds);
+    const targetS = curS ? nextMs(curS) : null;
+    const perDayS = (curS - sumOf(sheet.stream[prevD], allIds)) / (daysBetween(prevD, lastD) || 1);
+    if (targetS && perDayS > 0) {
+      out.push(`Còn <b>${fmt(targetS - curS)}</b> stream Spotify nữa để chạm <b>${fmt(targetS)}</b> (ước tính ~${Math.ceil((targetS - curS) / perDayS)} ngày)`);
+    }
+    // Bài tăng nhiều nhất ngày gần nhất
+    let best = null;
+    tracks.forEach(t => {
+      const a = sheet.stream[lastD] && sheet.stream[lastD][t.id];
+      const b = sheet.stream[prevD] && sheet.stream[prevD][t.id];
+      if (a != null && b != null && a - b > 0 && (!best || a - b > best.d)) best = { t, d: a - b };
+    });
+    if (best) out.push(`Ngày ${dmy(lastD)}, <b>${best.t.title}</b> tăng nhiều nhất: <b>+${fmt(best.d)}</b> stream`);
+  }
+  // EP ngày đầu so với album THĂNG ngày đầu (stream Spotify)
+  const epIds = tracks.filter(t => t.album === "EP" && t.role !== "EP").map(t => t.id);
+  const albIds = tracks.filter(t => t.album === "THĂNG").map(t => t.id);
+  const epDay = sd.find(d => d >= "2026-11-30");
+  if (epDay && sheet.stream[RELEASES.album]) {
+    const ep = sumOf(sheet.stream[epDay], epIds);
+    const alb = sumOf(sheet.stream[RELEASES.album], albIds);
+    if (ep && alb) {
+      const pct = Math.round(Math.abs(ep / alb - 1) * 100);
+      out.push(`EP ngày đầu đạt <b>${fmt(ep)}</b> stream, ${ep >= alb ? "nhiều hơn" : "ít hơn"} album THĂNG ngày đầu <b>${pct}%</b>`);
+    }
+  }
   out.push("Cảm ơn các RIZER đã luôn chăm chỉ 💙");
   return out;
 }
