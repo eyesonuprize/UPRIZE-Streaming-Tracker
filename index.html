@@ -992,10 +992,13 @@ function renderEP() {
   const val = (obj, id) => obj && obj[id] != null ? obj[id] : null;
   // Thứ hạng mới nhất của bài (hoặc EP) trên 3 bảng xếp hạng
   const rdates = rankDates();
+  // Lấy số gần nhất đã nhập (bỏ qua các dòng ngày trống, ví dụ dòng hôm nay chưa điền)
   const lastRank = key => {
-    const d = rdates[rdates.length - 1];
-    const v = d ? sheet.ranks[d][key] : undefined;
-    return v == null ? null : v;
+    for (let i = rdates.length - 1; i >= 0; i--) {
+      const v = sheet.ranks[rdates[i]][key];
+      if (v != null) return v;
+    }
+    return null;
   };
   const rkLine = id => Object.entries(CHARTS).map(([k, name]) => {
     const v = lastRank(`${k}:${id}`);
@@ -1007,11 +1010,9 @@ function renderEP() {
     const shown = v == null ? "–" : typeof v === "number" ? "#" + v : "OUT";
     return `<div><small>${name}</small><b>${shown}</b></div>`;
   }).join("");
-  const rd = rankDates();
-  const lastR = rd.length ? sheet.ranks[rd[rd.length - 1]] : {};
   document.getElementById("epTracks").innerHTML = eps.map(t => {
     const rank = k => {
-      const v = lastR[`${k}:${t.id}`];
+      const v = lastRank(`${k}:${t.id}`);
       return v == null ? "–" : v === "OUT" ? "OUT" : "#" + v;
     };
     const sNow = val(sheet.stream[lastSd], t.id), sPrev = val(sheet.stream[prevSd], t.id);
