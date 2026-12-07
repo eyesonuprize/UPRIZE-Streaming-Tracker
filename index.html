@@ -225,6 +225,22 @@
   #tip .tl { color: var(--muted); font-size: 12px; }
   #tip .tv { font-weight: 700; color: var(--accent); font-size: 15px; }
 
+  .vt-main { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  .vt-main > div { background: var(--tile); border: 1px solid var(--glass-line); border-radius: 14px; padding: 12px; }
+  .vt-main small { display: block; font-size: 11px; color: var(--muted); font-weight: 800; }
+  .vt-main b { display: block; font-size: 18px; color: var(--accent); }
+  .vt-main span { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-top: 4px; }
+  .vt-hist > div { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--glass-line); font-size: 13px; }
+  .vt-spark { width: 100%; height: 60px; margin: 6px 0; }
+  .vt-btn { display: inline-block; margin-top: 10px; background: var(--accent); color: var(--accent-ink); padding: 8px 14px; border-radius: 10px; text-decoration: none; font-weight: 800; }
+  .wy-cd { font-weight: 800; color: var(--accent); margin-bottom: 12px; }
+  .wy-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  .wy-item { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 14px; background: var(--tile);
+    border: 1px solid var(--glass-line); color: var(--text); text-decoration: none; }
+  .wy-item:hover { border-color: var(--accent); }
+  .wy-item small { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .04em; }
+  .wy-item b { font-size: 17px; }
+  .wy-item span { margin-top: 6px; font-size: 12px; font-weight: 800; color: var(--accent); }
   .logo { display: block; height: 58px; width: auto; max-width: 100%; }
   @media (max-width: 640px) { .logo { height: 44px; } }
 
@@ -317,6 +333,31 @@
       </div>
     </div>
   </section>
+
+  <section class="panel wy" aria-label="WeYoung Awards 2026">
+    <h2>WeYoung Awards 2026 · Bình chọn</h2>
+    <div class="muted" style="margin: -4px 0 10px;">Bình chọn 06/12 – 19/12/2026 · Gala 20/12/2026</div>
+    <div class="wy-cd" id="wyCd"></div>
+    <div class="wy-list">
+      <a class="wy-item" href="https://weyoung.vn/chi-tiet-de-cu/uprize-7420" target="_blank" rel="noopener"><small>WEYOUNG ARTIST</small><b>UPRIZE</b><span>Bình chọn ↗</span></a>
+      <a class="wy-item" href="https://weyoung.vn/chi-tiet-de-cu/rizer-7292" target="_blank" rel="noopener"><small>BEST FANDOM FOREVER</small><b>RIZER</b><span>Bình chọn ↗</span></a>
+      <a class="wy-item" href="https://weyoung.vn/chi-tiet-de-cu/fm12701mhz-7312" target="_blank" rel="noopener"><small>BEST FANMEETING OF THE YEAR</small><b>FM127.01Mhz</b><span>Bình chọn ↗</span></a>
+      <a class="wy-item" href="https://weyoung.vn/chi-tiet-de-cu/uprize-x-shopee-7248" target="_blank" rel="noopener"><small>BEST BRAND AMBASSADOR</small><b>UPRIZE x SHOPEE</b><span>Bình chọn ↗</span></a>
+      <a class="wy-item" href="https://weyoung.vn/chi-tiet-de-cu/the-he-giat-de-omo-x-culcat-7329" target="_blank" rel="noopener"><small>CAMPAIGN THẾ HỆ GIẶT DỄ</small><b>UPRIZE BEX · OMO</b><span>Bình chọn ↗</span></a>
+    </div>
+  </section>
+
+  <section class="panel wy" aria-label="Giải Mai Vàng 2026">
+    <h2>Mai Vàng 2026 · Bình chọn</h2>
+    <div class="muted" style="margin: -4px 0 10px;">Giải Mai Vàng lần thứ 32 · Bình chọn 03/12/2026 – 07/01/2027</div>
+    <div class="wy-cd" id="mvCd"></div>
+    <div class="wy-list">
+      <a class="wy-item" href="https://giaimaivang.com.vn/nhom-hat-uprize-245261202233815346.htm" target="_blank" rel="noopener"><small>NHÓM HÁT ĐƯỢC YÊU THÍCH NHẤT</small><b>UPRIZE</b><span>Bình chọn ↗</span></a>
+      <a class="wy-item" href="https://giaimaivang.com.vn/mv-thang-245261202231549245.htm" target="_blank" rel="noopener"><small>MV CA NHẠC ĐƯỢC YÊU THÍCH NHẤT</small><b>MV THĂNG</b><span>Bình chọn ↗</span></a>
+    </div>
+  </section>
+
+  <section class="panel vt" id="wyTrack" aria-label="Theo dõi bình chọn WeYoung"></section>
 
   <section class="cards" id="cards"></section>
 
@@ -430,6 +471,15 @@ async function fetchAll() {
   const today = todayISO();
   const keepPast = obj => Object.fromEntries(Object.entries(obj || {}).filter(([d]) => d <= today));
   sheet = { stream: keepPast(s.stream), ranks: keepPast(s.ranks), updated: s.updated };
+  // Khớp tên cột stream trong sheet (ví dụ "Freaker", "Lạc bước") với id bài (freaker, lac-buoc)
+  const norm = x => String(x || "").toLowerCase().trim();
+  Object.values(sheet.stream).forEach(day => {
+    tracks.forEach(t => {
+      if (day[t.id] != null) return;
+      const key = Object.keys(day).find(k => norm(k) === norm(t.id) || norm(k) === norm(t.title));
+      if (key) day[t.id] = day[key];
+    });
+  });
 }
 // Ngày hôm nay theo giờ Việt Nam, để khớp với sheet dù người xem ở múi giờ nào
 function todayISO() {
@@ -1041,6 +1091,64 @@ function renderEP() {
   }).join("");
 }
 
+// ---------- Theo dõi bình chọn WeYoung (số liệu do fan nhập qua form) ----------
+const WY_FORM_URL = ""; // dán link Google Form nhập số liệu vào đây
+function sparkVote(rows) {
+  const pts = rows.slice(-30);
+  if (pts.length < 2) return "";
+  const w = 300, h = 60;
+  const vals = pts.map(r => r.n);
+  const mn = Math.min(...vals), mx = Math.max(...vals), span = mx - mn || 1;
+  const xy = pts.map((r, i) => [
+    (i * w) / (pts.length - 1),
+    h - 4 - ((r.n - mn) / span) * (h - 8),
+  ]);
+  return `<svg class="vt-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Biểu đồ số phiếu UPRIZE">
+    <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${xy.map(p => p.join(",")).join(" ")}"/>
+  </svg>`;
+}
+function renderVote() {
+  const el = document.getElementById("wyTrack");
+  if (!el) return;
+  const rows = sheet.vote || [];
+  const head = `<h2>Theo dõi bình chọn · WEYOUNG ARTIST</h2>`;
+  const btn = WY_FORM_URL ? `<a class="vt-btn" href="${WY_FORM_URL}" target="_blank" rel="noopener">Nhập số liệu mới ↗</a>` : "";
+  if (!rows.length) {
+    el.innerHTML = `${head}<div class="empty">Chưa có số liệu bình chọn. Số liệu sẽ hiện sau khi có người nhập.</div>${btn}`;
+    return;
+  }
+  const last = rows[rows.length - 1];
+  const gapAbove = last.above[1] != null ? last.above[1] - last.n : null;
+  const gapBelow = last.below[1] != null ? last.n - last.below[1] : null;
+  el.innerHTML = `${head}
+    <div class="vt-main">
+      <div><small>UPRIZE hiện có</small><b>${fmt(last.n)}</b><span>${last.rank ? "Hạng #" + last.rank : ""}</span></div>
+      <div><small>Người đứng trên</small><b>${last.above[0] || "–"}</b><span>${gapAbove != null ? "cách " + fmt(gapAbove) + " phiếu" : ""}</span></div>
+      <div><small>Người đứng dưới</small><b>${last.below[0] || "–"}</b><span>${gapBelow != null ? "UPRIZE hơn " + fmt(gapBelow) + " phiếu" : ""}</span></div>
+    </div>
+    ${sparkVote(rows)}
+    <div class="muted">Cập nhật lúc ${last.t}</div>
+    <div class="vt-hist">${rows.slice(-8).reverse().map(r => `<div><span>${r.t}</span><b>${fmt(r.n)}</b></div>`).join("")}</div>
+    ${btn}`;
+}
+
+// ---------- WeYoung Awards: đếm ngược hết bình chọn ----------
+const WY_END = Date.parse("2026-12-19T23:59:00+07:00"); // giờ kết thúc bình chọn: chỉnh lại nếu có giờ chính thức
+const MV_END = Date.parse("2027-01-07T23:59:00+07:00"); // hạn bình chọn Mai Vàng: chỉnh lại nếu có giờ chính thức
+function wyTick() {
+  const left = (end, el) => {
+    if (!el) return;
+    const diff = end - Date.now();
+    el.textContent = diff > 0
+      ? `Còn ${Math.floor(diff / 86400000)} ngày ${Math.floor(diff / 3600000) % 24} giờ để bình chọn`
+      : "Đã kết thúc bình chọn";
+  };
+  left(WY_END, document.getElementById("wyCd"));
+  left(MV_END, document.getElementById("mvCd"));
+}
+wyTick();
+setInterval(wyTick, 60000);
+
 function render() {
   renderTicker();
   renderButtons();
@@ -1050,6 +1158,7 @@ function render() {
   parts.push("Trang làm mới lúc " + new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }));
   document.getElementById("updated").textContent = parts.join(" · ");
   renderEP();
+  renderVote();
   renderCards();
   renderRanks();
   renderPeaks();
