@@ -95,7 +95,8 @@
       "title": "Ohlala",
       "album": "EP",
       "role": "B-side · Mood Video",
-      "youtube_id": "gxoXLQJ0EKw",      "spotify_url": "https://open.spotify.com/track/668n7v5VtaGUqVm3fRprUj",
+      "youtube_id": "gxoXLQJ0EKw",
+      "spotify_url": "https://open.spotify.com/track/668n7v5VtaGUqVm3fRprUj",
       "apple_url": ""
     },
     {
@@ -115,6 +116,14 @@
       "youtube_id": "",
       "spotify_url": "",
       "apple_url": ""
+    },
+    {
+      "id": "chua-tung-hoi-tiec",
+      "title": "Chưa từng hối tiếc",
+      "album": "Single",
+      "youtube_id": "y6sCqJKhjsc",
+      "spotify_url": "https://open.spotify.com/album/4gCbVV7np7FoPW0OM51zFH",
+      "apple_url": "https://music.apple.com/us/album/6848079302"
     }
   ]
 }
