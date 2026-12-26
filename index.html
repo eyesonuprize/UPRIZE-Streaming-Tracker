@@ -245,17 +245,18 @@
     border: 1px solid rgba(217, 183, 106, .35); color: #f3e6c4;
     background: radial-gradient(circle at 20% 0%, #3a2c10 0%, #14110a 55%, #0b0b0b 100%);
     box-shadow: 0 14px 36px rgba(0, 0, 0, .45); }
-  .sg-top { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 18px; }
+  .sg-top { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
   .sg-title { height: 96px; width: auto; max-width: 100%; }
   .sg-pill { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: #0b0b0b; background: #d9b76a; padding: 5px 12px; border-radius: 999px; }
-  .sg-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; }
+  .sg-wrap { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start; }
+  .sg-left { display: flex; flex-direction: column; gap: 16px; }
   .sg-cover { position: relative; width: 240px; height: 240px; flex: 0 0 240px; margin-left: 60px; }
   .sg-cover img, .sg-ph { position: relative; z-index: 1; width: 240px; height: 240px; object-fit: cover; border-radius: 14px; box-shadow: 0 10px 24px rgba(0, 0, 0, .5); }
   .sg-ph { background: linear-gradient(135deg, #d9b76a, #3a2c10); }
   .sg-disc { position: absolute; top: 50%; left: -70px; width: 220px; height: 220px; margin-top: -110px; border-radius: 50%;
     background: repeating-radial-gradient(circle, #111 0 2px, #242424 2px 3px), #111; box-shadow: 0 6px 18px rgba(0, 0, 0, .6); z-index: 0; }
   .sg-disc::after { content: ""; position: absolute; left: 50%; top: 50%; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: #d9b76a; }
-  .sg-info { flex: 1 1 260px; max-width: 360px; }
+  .sg-info { min-width: 0; }
   .sg-sub { font-size: 14px; font-weight: 800; color: #d9b76a; letter-spacing: .06em; margin-bottom: 10px; }
   .sg-st { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px; font-weight: 700; color: #bfae85; margin-bottom: 12px; }
   .sg-st b { display: block; font-size: 20px; color: #fff6dc; }
@@ -274,6 +275,7 @@
     .sg-cover { margin-left: 50px; }
     .sg-disc { width: 180px; height: 180px; margin-top: -90px; left: -60px; }
     .sg-title { height: 72px; }
+    .sg-wrap { grid-template-columns: 1fr; }
   }
   .logo { display: block; height: 58px; width: auto; max-width: 100%; }
   @media (max-width: 640px) { .logo { height: 44px; } }
@@ -695,46 +697,28 @@ function drawChart(el, pts, color, o = {}) {
     const shown = inv ? "#" + p.v : (bar ? fmtD(p.v) : fmt(p.v));
     g += `<rect class="hv" x="${x(i) - cw / 2}" y="${T}" width="${cw}" height="${H - T - B}" fill="transparent" data-l="${p.label}" data-v="${shown}"/>`;
   });
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
-  attachTip(el);
-}
-
-// ---------- thứ hạng ----------
-function rankDates() { return Object.keys(sheet.ranks).sort(); }
-function rankSeries(key) {
-  return rankDates().filter(d => typeof sheet.ranks[d][key] === "number")
-    .map(d => ({ date: d, label: d, v: sheet.ranks[d][key] }));
-}
-// Trạng thái của một bài trong ngày mới nhất trong sheet:
-// - có hạng, ngày trước cũng có hạng: hiện ▲▼ so với ngày trước
-// - có hạng, ngày trước trống: NEW (chưa từng có) hoặc VÀO LẠI (đã từng có)
-// - trống, trước đó từng có hạng: OUT kèm hạng cuối cùng
-// - trống, chưa từng có hạng: chưa lọt top
-function rankBadge(key) {
-  const ds = rankDates();
-  if (!ds.length) return '<span class="rb rb-out">–</span>';
-  const lastD = ds[ds.length - 1], prevD = ds.length > 1 ? ds[ds.length - 2] : null;
-  const v = sheet.ranks[lastD][key];
-  const series = rankSeries(key);
-  if (typeof v === "number") {
-    const tier = v <= 10 ? "rb-top" : v <= 50 ? "rb-mid" : "rb-low";
-    const prevV = prevD ? sheet.ranks[prevD][key] : undefined;
-    let tag = "";
-    if (typeof prevV === "number") {
-      const ch = prevV - v;
-      tag = !ch ? "" : ch > 0 ? `<em class="up">▲${ch}</em>` : `<em class="down">▼${-ch}</em>`;
-    } else {
-      tag = `<em class="tag-new">${series.length > 1 ? "VÀO LẠI" : "NEW"}</em>`;
-    }
-    return `<span class="rk-line"><span class="rb ${tier}">#${v}</span>${tag}</span>`;
-  }
-  // Ô ghi chữ OUT = bài rớt top. Ô trống = chưa cập nhật.
-  const last = series.length ? series[series.length - 1] : null;
-  const d = last ? last.date.slice(8, 10) + "/" + last.date.slice(5, 7) : "";
-  const detail = last ? `<em class="muted-tag">từ #${last.v} (đạt được ngày ${d})</em>` : "";
-  if (v === "OUT") return `<span class="rk-line"><span class="rb rb-off">OUT</span></span>${detail}`;
-  if (!last) return '<span class="rk-line"><span class="rb rb-out">chưa từng lọt top</span></span>';
-  return `<span class="rk-line"><span class="rb rb-out">chưa cập nhật</span></span>${detail}`;
+  el.innerHTML = `
+    <div class="sg-wrap">
+      <div class="sg-left">
+        <div class="sg-top">
+          <img class="sg-title" src="images/chtht-title.png" alt="Chưa Từng Hối Tiếc">
+          <span class="sg-pill">NEW SINGLE · 26.12.2026</span>
+        </div>
+        <div class="sg-cover">
+          <div class="sg-disc"></div>
+          ${cover ? `<img src="${cover}" alt="Bìa Chưa Từng Hối Tiếc">` : `<div class="sg-ph"></div>`}
+        </div>
+      </div>
+      <div class="sg-info">
+        <div class="sg-sub">UPRIZE · Single · Chưa Từng Hối Tiếc</div>
+        <div class="sg-st">
+          <div>Stream Spotify<b>${fmt(sNow)}</b>${sDelta != null ? `<small>${fmtD(sDelta)} so với hôm qua</small>` : ""}</div>
+          <div>Lượt xem MV<b>${fmt(yNow)}</b>${yRate != null ? `<small>${fmtD(yRate)} trong 1 giờ</small>` : ""}</div>
+        </div>
+        <div class="sg-rk">${Object.entries(CHARTS).map(([k, name]) => `<div><small>${name}</small><b>${rkShow(k)}</b></div>`).join("")}</div>
+        <div class="sg-links">${links}</div>
+      </div>
+    </div>`;
 }
 function rankCell(key) {
   const ds = rankDates();
