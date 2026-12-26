@@ -241,6 +241,39 @@
   .wy-item small { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .04em; }
   .wy-item b { font-size: 17px; }
   .wy-item span { margin-top: 6px; font-size: 12px; font-weight: 800; color: var(--accent); }
+  .single { position: relative; overflow: hidden; border-radius: 22px; padding: 24px 20px; margin-bottom: 20px;
+    border: 1px solid rgba(217, 183, 106, .35); color: #f3e6c4;
+    background: radial-gradient(circle at 20% 0%, #3a2c10 0%, #14110a 55%, #0b0b0b 100%);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .45); }
+  .sg-top { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .sg-title { height: 96px; width: auto; max-width: 100%; }
+  .sg-pill { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: #0b0b0b; background: #d9b76a; padding: 5px 12px; border-radius: 999px; }
+  .sg-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; }
+  .sg-cover { position: relative; width: 240px; height: 240px; flex: 0 0 240px; }
+  .sg-cover img, .sg-ph { position: relative; z-index: 1; width: 240px; height: 240px; object-fit: cover; border-radius: 14px; box-shadow: 0 10px 24px rgba(0, 0, 0, .5); }
+  .sg-ph { background: linear-gradient(135deg, #d9b76a, #3a2c10); }
+  .sg-disc { position: absolute; top: 50%; right: -70px; width: 220px; height: 220px; margin-top: -110px; border-radius: 50%;
+    background: repeating-radial-gradient(circle, #111 0 2px, #242424 2px 3px), #111; box-shadow: 0 6px 18px rgba(0, 0, 0, .6); z-index: 0; }
+  .sg-disc::after { content: ""; position: absolute; left: 50%; top: 50%; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: #d9b76a; }
+  .sg-info { flex: 1 1 260px; max-width: 360px; }
+  .sg-sub { font-size: 14px; font-weight: 800; color: #d9b76a; letter-spacing: .06em; margin-bottom: 10px; }
+  .sg-st { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px; font-weight: 700; color: #bfae85; margin-bottom: 12px; }
+  .sg-st b { display: block; font-size: 20px; color: #fff6dc; }
+  .sg-st small { display: block; font-size: 11px; color: #d9b76a; }
+  .sg-rk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .sg-rk > div { background: rgba(217, 183, 106, .08); border: 1px solid rgba(217, 183, 106, .25); border-radius: 12px; padding: 8px; text-align: center; }
+  .sg-rk small { display: block; font-size: 10px; font-weight: 800; color: #bfae85; }
+  .sg-rk b { font-size: 16px; color: #fff6dc; }
+  .sg-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sg-btn { display: inline-block; padding: 9px 16px; border-radius: 999px; background: rgba(217, 183, 106, .15); border: 1px solid rgba(217, 183, 106, .5);
+    color: #fff6dc; text-decoration: none; font-weight: 800; font-size: 13px; }
+  .sg-main { background: #d9b76a; color: #0b0b0b; border-color: #d9b76a; }
+  @media (max-width: 640px) {
+    .single { padding: 18px 14px; }
+    .sg-cover, .sg-cover img, .sg-ph { width: 200px; height: 200px; flex-basis: 200px; }
+    .sg-disc { width: 180px; height: 180px; margin-top: -90px; right: -60px; }
+    .sg-title { height: 72px; }
+  }
   .logo { display: block; height: 58px; width: auto; max-width: 100%; }
   @media (max-width: 640px) { .logo { height: 44px; } }
 
@@ -309,19 +342,7 @@
 
   <div class="ticker" aria-label="Tin chạy"><div class="ticker-track" id="ticker"></div></div>
 
-  <section class="ep" id="ep" style="display:none" aria-label="1st EP SOOOOOOO WHAT!?">
-    <span class="ep-star" style="top:12px;left:7%">✦</span>
-    <span class="ep-star" style="top:22px;right:9%;animation-delay:.6s">✦</span>
-    <span class="ep-star" style="top:56%;left:3%;animation-delay:1.2s">✦</span>
-    <span class="ep-star" style="bottom:16px;right:6%;animation-delay:1.8s">✦</span>
-    <div style="text-align:center"><span class="ep-pill">1ST EP · 30.11.2026</span></div>
-    <div class="ep-title" id="epTitle"></div>
-    <div class="ep-sub">FREAKER · Ohlala · Lạc bước</div>
-    <div class="ep-cwrap"><a class="ep-cta" id="epCta" href="https://uprize.lnk.to/SOOOOOOOWHAT" target="_blank" rel="noopener"></a></div>
-    <div id="epCount"></div>
-    <div class="ep-board" id="epBoard"></div>
-    <div class="ep-tracks" id="epTracks"></div>
-  </section>
+  <section class="single" id="single" style="display:none" aria-label="Single mới"></section>
 
   <section class="panel onair-panel">
     <div class="oa-wrap">
@@ -334,20 +355,7 @@
     </div>
   </section>
 
-  <section class="panel wy" aria-label="WeYoung Awards 2026">
-    <h2>WeYoung Awards 2026 · Bình chọn</h2>
-    <div class="muted" style="margin: -4px 0 10px;">Bình chọn 06/12 – 19/12/2026 · Gala 20/12/2026</div>
-    <div class="wy-cd" id="wyCd"></div>
-    <div class="wy-list">
-      <a class="wy-item" href="https://weyoung.vn/chi-tiet-de-cu/uprize-7420" target="_blank" rel="noopener"><small>WEYOUNG ARTIST</small><b>UPRIZE</b><span>Bình chọn ↗</span></a>
-      <a class="wy-item" href="https://weyoung.vn/chi-tiet-de-cu/rizer-7292" target="_blank" rel="noopener"><small>BEST FANDOM FOREVER</small><b>RIZER</b><span>Bình chọn ↗</span></a>
-      <a class="wy-item" href="https://weyoung.vn/chi-tiet-de-cu/fm12701mhz-7312" target="_blank" rel="noopener"><small>BEST FANMEETING OF THE YEAR</small><b>FM127.01Mhz</b><span>Bình chọn ↗</span></a>
-      <a class="wy-item" href="https://weyoung.vn/chi-tiet-de-cu/uprize-x-shopee-7248" target="_blank" rel="noopener"><small>BEST BRAND AMBASSADOR</small><b>UPRIZE x SHOPEE</b><span>Bình chọn ↗</span></a>
-      <a class="wy-item" href="https://weyoung.vn/chi-tiet-de-cu/the-he-giat-de-omo-x-culcat-7329" target="_blank" rel="noopener"><small>CAMPAIGN THẾ HỆ GIẶT DỄ</small><b>UPRIZE BEX · OMO</b><span>Bình chọn ↗</span></a>
-    </div>
-  </section>
-
-  <section class="panel wy" aria-label="Giải Mai Vàng 2026">
+    <section class="panel wy" aria-label="Giải Mai Vàng 2026">
     <h2>Mai Vàng 2026 · Bình chọn</h2>
     <div class="muted" style="margin: -4px 0 10px;">Giải Mai Vàng lần thứ 32 · Bình chọn 03/12/2026 – 07/01/2027</div>
     <div class="wy-cd" id="mvCd"></div>
@@ -1075,7 +1083,7 @@ function renderEP() {
       t.spotify_url ? `<a href="${t.spotify_url}" target="_blank" rel="noopener">Spotify ↗</a>` : "",
     ].join("");
     return `<div class="ep-tc">
-      <img class="ep-cov" src="${coverOf(t.id) || "images/ep-cover.jpg"}" alt="Bìa ${t.title}">
+      <img class="ep-cov" src="${coverOf(t.id) || "images/ep-cover.jpg"}" alt="Bìa Chưa Từng Hối Tiếc">
       <span class="ep-tag${isTitle ? "" : " b"}">${tag}</span>
       <div class="ep-tt">${t.title}</div>
       <div class="ep-rk">
@@ -1088,6 +1096,61 @@ function renderEP() {
       ${links || '<span class="off">Link sẽ có sau khi phát hành</span>'}
     </div>`;
   }).join("");
+}
+
+// ---------- Single mới: Chưa từng hối tiếc ----------
+const SINGLE_ID = "chua-tung-hoi-tiec";
+function renderSingle() {
+  const el = document.getElementById("single");
+  if (!el) return;
+  const t = tracks.find(x => x.id === SINGLE_ID);
+  if (!t) { el.style.display = "none"; return; }
+  el.style.display = "";
+  const dates = Object.keys(sheet.stream).sort();
+  const lastSd = dates[dates.length - 1], prevSd = dates[dates.length - 2];
+  const lastSnap = snaps[snaps.length - 1], prevSnap = snaps[snaps.length - 2];
+  const hours = lastSnap && prevSnap ? (Date.parse(lastSnap.ts) - Date.parse(prevSnap.ts)) / 3600000 : null;
+  const val = (obj, id) => obj && obj[id] != null ? obj[id] : null;
+  const sNow = val(sheet.stream[lastSd], t.id), sPrev = val(sheet.stream[prevSd], t.id);
+  const sDelta = sNow != null && sPrev != null ? sNow - sPrev : null;
+  const yNow = val(lastSnap && lastSnap.yt, t.id), yPrev = val(prevSnap && prevSnap.yt, t.id);
+  const yRate = yNow != null && yPrev != null && hours ? (yNow - yPrev) / hours : null;
+  const rd = rankDates();
+  const lastRank = key => {
+    for (let i = rd.length - 1; i >= 0; i--) {
+      const v = sheet.ranks[rd[i]][key];
+      if (v != null) return v;
+    }
+    return null;
+  };
+  const rkShow = k => { const v = lastRank(`${k}:${t.id}`); return v == null ? "–" : v === "OUT" ? "OUT" : "#" + v; };
+  const cover = "images/chtht-cover.jpg"; // bìa single: đặt file tên này trong thư mục images
+  const links = [
+    `<a class="sg-btn sg-main" href="https://uprize.lnk.to/CTHT" target="_blank" rel="noopener">NGHE NGAY</a>`,
+    t.youtube_id ? `<a class="sg-btn" href="https://www.youtube.com/watch?v=${t.youtube_id}" target="_blank" rel="noopener">▶ YouTube</a>` : "",
+    t.spotify_url ? `<a class="sg-btn" href="${t.spotify_url}" target="_blank" rel="noopener">Spotify ↗</a>` : "",
+    t.apple_url ? `<a class="sg-btn" href="${t.apple_url}" target="_blank" rel="noopener">Apple Music ↗</a>` : "",
+  ].join("");
+  el.innerHTML = `
+    <div class="sg-top">
+      <img class="sg-title" src="images/chtht-title.png" alt="Chưa Từng Hối Tiếc">
+      <span class="sg-pill">NEW SINGLE · 26.12.2026</span>
+    </div>
+    <div class="sg-wrap">
+      <div class="sg-cover">
+        <div class="sg-disc"></div>
+        ${cover ? `<img src="${cover}" alt="Bìa Chưa Từng Hối Tiếc">` : `<div class="sg-ph"></div>`}
+      </div>
+      <div class="sg-info">
+        <div class="sg-sub">UPRIZE · Single</div>
+        <div class="sg-st">
+          <div>Stream Spotify<b>${fmt(sNow)}</b>${sDelta != null ? `<small>${fmtD(sDelta)} so với hôm qua</small>` : ""}</div>
+          <div>Lượt xem MV<b>${fmt(yNow)}</b>${yRate != null ? `<small>${fmtD(yRate)} trong 1 giờ</small>` : ""}</div>
+        </div>
+        <div class="sg-rk">${Object.entries(CHARTS).map(([k, name]) => `<div><small>${name}</small><b>${rkShow(k)}</b></div>`).join("")}</div>
+        <div class="sg-links">${links}</div>
+      </div>
+    </div>`;
 }
 
 // ---------- Theo dõi bình chọn WeYoung (số liệu do fan nhập qua form) ----------
@@ -1156,7 +1219,7 @@ function render() {
   if (sheet.updated) parts.push("Sheet: " + sheet.updated.replace("T", " ").slice(0, 16));
   parts.push("Trang làm mới lúc " + new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }));
   document.getElementById("updated").textContent = parts.join(" · ");
-  renderEP();
+  renderSingle();
   renderVote();
   renderCards();
   renderRanks();
