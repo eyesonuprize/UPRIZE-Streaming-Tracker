@@ -697,28 +697,46 @@ function drawChart(el, pts, color, o = {}) {
     const shown = inv ? "#" + p.v : (bar ? fmtD(p.v) : fmt(p.v));
     g += `<rect class="hv" x="${x(i) - cw / 2}" y="${T}" width="${cw}" height="${H - T - B}" fill="transparent" data-l="${p.label}" data-v="${shown}"/>`;
   });
-  el.innerHTML = `
-    <div class="sg-wrap">
-      <div class="sg-left">
-        <div class="sg-top">
-          <img class="sg-title" src="images/chtht-title.png" alt="Chưa Từng Hối Tiếc">
-          <span class="sg-pill">NEW SINGLE · 26.12.2026</span>
-        </div>
-        <div class="sg-cover">
-          <div class="sg-disc"></div>
-          ${cover ? `<img src="${cover}" alt="Bìa Chưa Từng Hối Tiếc">` : `<div class="sg-ph"></div>`}
-        </div>
-      </div>
-      <div class="sg-info">
-        <div class="sg-sub">UPRIZE · Single · Chưa Từng Hối Tiếc</div>
-        <div class="sg-st">
-          <div>Stream Spotify<b>${fmt(sNow)}</b>${sDelta != null ? `<small>${fmtD(sDelta)} so với hôm qua</small>` : ""}</div>
-          <div>Lượt xem MV<b>${fmt(yNow)}</b>${yRate != null ? `<small>${fmtD(yRate)} trong 1 giờ</small>` : ""}</div>
-        </div>
-        <div class="sg-rk">${Object.entries(CHARTS).map(([k, name]) => `<div><small>${name}</small><b>${rkShow(k)}</b></div>`).join("")}</div>
-        <div class="sg-links">${links}</div>
-      </div>
-    </div>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  attachTip(el);
+}
+
+// ---------- thứ hạng ----------
+function rankDates() { return Object.keys(sheet.ranks).sort(); }
+function rankSeries(key) {
+  return rankDates().filter(d => typeof sheet.ranks[d][key] === "number")
+    .map(d => ({ date: d, label: d, v: sheet.ranks[d][key] }));
+}
+// Trạng thái của một bài trong ngày mới nhất trong sheet:
+// - có hạng, ngày trước cũng có hạng: hiện ▲▼ so với ngày trước
+// - có hạng, ngày trước trống: NEW (chưa từng có) hoặc VÀO LẠI (đã từng có)
+// - trống, trước đó từng có hạng: OUT kèm hạng cuối cùng
+// - trống, chưa từng có hạng: chưa lọt top
+function rankBadge(key) {
+  const ds = rankDates();
+  if (!ds.length) return '<span class="rb rb-out">–</span>';
+  const lastD = ds[ds.length - 1], prevD = ds.length > 1 ? ds[ds.length - 2] : null;
+  const v = sheet.ranks[lastD][key];
+  const series = rankSeries(key);
+  if (typeof v === "number") {
+    const tier = v <= 10 ? "rb-top" : v <= 50 ? "rb-mid" : "rb-low";
+    const prevV = prevD ? sheet.ranks[prevD][key] : undefined;
+    let tag = "";
+    if (typeof prevV === "number") {
+      const ch = prevV - v;
+      tag = !ch ? "" : ch > 0 ? `<em class="up">▲${ch}</em>` : `<em class="down">▼${-ch}</em>`;
+    } else {
+      tag = `<em class="tag-new">${series.length > 1 ? "VÀO LẠI" : "NEW"}</em>`;
+    }
+    return `<span class="rk-line"><span class="rb ${tier}">#${v}</span>${tag}</span>`;
+  }
+  // Ô ghi chữ OUT = bài rớt top. Ô trống = chưa cập nhật.
+  const last = series.length ? series[series.length - 1] : null;
+  const d = last ? last.date.slice(8, 10) + "/" + last.date.slice(5, 7) : "";
+  const detail = last ? `<em class="muted-tag">từ #${last.v} (đạt được ngày ${d})</em>` : "";
+  if (v === "OUT") return `<span class="rk-line"><span class="rb rb-off">OUT</span></span>${detail}`;
+  if (!last) return '<span class="rk-line"><span class="rb rb-out">chưa từng lọt top</span></span>';
+  return `<span class="rk-line"><span class="rb rb-out">chưa cập nhật</span></span>${detail}`;
 }
 function rankCell(key) {
   const ds = rankDates();
