@@ -749,9 +749,9 @@ function rankBadge(key) {
   const last = series.length ? series[series.length - 1] : null;
   const d = last ? last.date.slice(8, 10) + "/" + last.date.slice(5, 7) : "";
   const detail = last ? `<em class="muted-tag">từ #${last.v} (đạt được ngày ${d})</em>` : "";
-  if (v === "OUT") return `<span class="rk-line"><span class="rb rb-off">OUT</span></span>${detail}`;
   if (!last) return '<span class="rk-line"><span class="rb rb-out">chưa từng lọt top</span></span>';
-  return `<span class="rk-line"><span class="rb rb-out">chưa cập nhật</span></span>${detail}`;
+  // Đã từng có hạng: ô trống hoặc ô ghi OUT đều là OUT
+  return `<span class="rk-line"><span class="rb rb-off">OUT</span></span>${detail}`;
 }
 function rankCell(key) {
   const ds = rankDates();
