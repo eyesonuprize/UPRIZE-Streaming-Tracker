@@ -267,8 +267,13 @@
   .sg-rk b { font-size: 16px; color: #fff6dc; }
   .sg-links { display: flex; flex-wrap: wrap; gap: 8px; }
   .sg-disc { cursor: pointer; border: 0; padding: 0; }
-  .sg-playbtn { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; border-radius: 50%;
-    border: 2px solid rgba(255, 246, 220, .7); background: rgba(11, 11, 11, .6); color: #fff6dc; font-size: 18px; cursor: pointer; }
+  .sg-arm { position: absolute; z-index: 3; left: -62px; top: 19px; width: 150px; height: 6px; border-radius: 3px;
+    background: linear-gradient(90deg, #e9edf1, #8c96a0); transform-origin: 6px 3px; transform: rotate(-12deg);
+    transition: transform .8s ease; cursor: pointer; }
+  .sg-arm::before { content: ""; position: absolute; left: -2px; top: -5px; width: 16px; height: 16px; border-radius: 50%;
+    background: radial-gradient(circle, #f4f6f8, #7d8792); }
+  .sg-arm::after { content: ""; position: absolute; right: -6px; top: -2px; width: 12px; height: 10px; border-radius: 3px; background: #aeb7c0; }
+  .sg-arm.down { transform: rotate(11deg); }
   .sg-hint { margin-left: 60px; font-size: 13px; font-weight: 800; color: #d9b76a; letter-spacing: .04em; animation: sgBlink 2.4s ease-in-out infinite; }
   @keyframes sgBlink { 50% { opacity: .45; } }
   .sg-disc.spin { animation: sgSpin 4s linear infinite; }
@@ -1112,44 +1117,40 @@ function renderEP() {
 
 // ---------- Single mới: Chưa từng hối tiếc ----------
 const SINGLE_ID = "chua-tung-hoi-tiec";
-let sgPlaying = true; // mở trang là đĩa xoay và nhạc tự phát (tắt tiếng)
-const SG_SRC = "https://www.youtube-nocookie.com/embed/y6sCqJKhjsc?autoplay=1&mute=1&playsinline=1&enablejsapi=1";
-function sgEnsure() {
-  const a = document.getElementById("sgAudio");
-  if (a && !a.firstChild) a.innerHTML = `<iframe src="${SG_SRC}" allow="autoplay; encrypted-media" title="Nhạc Chưa Từng Hối Tiếc"></iframe>`;
-}
+let sgPlaying = false; // đĩa luôn quay; kim đang nhấc = chưa phát
+const SG_SRC = "https://www.youtube-nocookie.com/embed/y6sCqJKhjsc?enablejsapi=1&playsinline=1";
 function sgCmd(func) {
   const f = document.querySelector("#sgAudio iframe");
   if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
 }
-// Trình duyệt chỉ cho bật tiếng sau khi người xem chạm vào trang lần đầu
-let sgUnmuted = false;
-function sgUnmute() {
-  if (sgUnmuted) return;
-  sgUnmuted = true;
-  sgCmd("unMute");
-}
-["pointerdown", "keydown", "touchstart"].forEach(ev => document.addEventListener(ev, sgUnmute, { passive: true }));
 function sgSetUI() {
-  const d = document.getElementById("sgDisc");
-  if (d) d.classList.toggle("spin", sgPlaying);
-  const b = document.getElementById("sgPlay");
-  if (b) b.textContent = sgPlaying ? "❚❚" : "▶";
+  const arm = document.getElementById("sgArm");
+  if (arm) arm.classList.toggle("down", sgPlaying);
   const h = document.getElementById("sgHint");
-  if (h) h.textContent = sgPlaying ? "❚❚ Bấm bìa để dừng" : "▶ Bấm bìa để nghe lại";
+  if (h) h.textContent = sgPlaying ? "❚❚ Nhấc kim để dừng" : "▶ Hạ kim để nghe nhạc";
 }
 function toggleSingle() {
+  const box = document.getElementById("sgAudio");
   sgPlaying = !sgPlaying;
-  sgCmd(sgPlaying ? "playVideo" : "pauseVideo");
+  if (sgPlaying) {
+    if (box && !box.firstChild) {
+      // lần đầu: tạo trình phát ngay lúc người xem bấm nên được phép phát có tiếng
+      box.innerHTML = `<iframe src="${SG_SRC}&autoplay=1" allow="autoplay; encrypted-media" title="Nhạc Chưa Từng Hối Tiếc"></iframe>`;
+    } else {
+      sgCmd("unMute");
+      sgCmd("playVideo");
+    }
+  } else {
+    sgCmd("pauseVideo");
+  }
   sgSetUI();
 }
 function renderSingle() {
   const el = document.getElementById("single");
   if (!el) return;
-  sgEnsure();
   if (!el.dataset.b) {
     el.dataset.b = "1";
-    el.addEventListener("click", e => { if (e.target.closest("#sgDisc, #sgPlay")) toggleSingle(); });
+    el.addEventListener("click", e => { if (e.target.closest("#sgDisc, #sgArm")) toggleSingle(); });
   }
   const t = tracks.find(x => x.id === SINGLE_ID);
   if (!t) { el.style.display = "none"; return; }
@@ -1186,10 +1187,10 @@ function renderSingle() {
     </div>
     <div class="sg-wrap">
       <div class="sg-cover">
-        <button class="sg-disc${sgPlaying ? " spin" : ""}" id="sgDisc" type="button" aria-label="Phát hoặc dừng nhạc"></button>
+        <button class="sg-disc spin" id="sgDisc" type="button" aria-label="Phát hoặc dừng nhạc"></button>
+          <div class="sg-arm${sgPlaying ? " down" : ""}" id="sgArm" role="button" tabindex="0" aria-label="Hạ hoặc nhấc kim đĩa"></div>
         ${cover ? `<img src="${cover}" alt="Bìa Chưa Từng Hối Tiếc">` : `<div class="sg-ph"></div>`}
-          <button class="sg-playbtn" id="sgPlay" type="button" aria-label="Phát hoặc dừng nhạc">${sgPlaying ? "❚❚" : "▶"}</button>
-        <div class="sg-hint" id="sgHint">${sgPlaying ? "❚❚ Bấm bìa để dừng" : "▶ Bấm bìa để nghe lại"}</div>
+        <div class="sg-hint" id="sgHint">${sgPlaying ? "❚❚ Nhấc kim để dừng" : "▶ Hạ kim để nghe nhạc"}</div>
       </div>
       <div class="sg-info">
         <div class="sg-sub">Chưa Từng Hối Tiếc</div>
