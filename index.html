@@ -266,6 +266,10 @@
   .sg-rk small { display: block; font-size: 10px; font-weight: 800; color: #bfae85; }
   .sg-rk b { font-size: 16px; color: #fff6dc; }
   .sg-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sg-disc { cursor: pointer; border: 0; padding: 0; }
+  .sg-disc.spin { animation: sgSpin 4s linear infinite; }
+  @keyframes sgSpin { to { transform: rotate(360deg); } }
+  .sg-audio { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
   .sg-btn { display: inline-block; padding: 9px 16px; border-radius: 999px; background: rgba(217, 183, 106, .15); border: 1px solid rgba(217, 183, 106, .5);
     color: #fff6dc; text-decoration: none; font-weight: 800; font-size: 13px; }
   .sg-main { background: #d9b76a; color: #0b0b0b; border-color: #d9b76a; }
@@ -346,6 +350,7 @@
   <div class="ticker" aria-label="Tin chạy"><div class="ticker-track" id="ticker"></div></div>
 
   <section class="single" id="single" style="display:none" aria-label="Single mới"></section>
+  <div id="sgAudio" class="sg-audio" aria-hidden="true"></div>
 
   <section class="panel onair-panel">
     <div class="oa-wrap">
@@ -1103,9 +1108,22 @@ function renderEP() {
 
 // ---------- Single mới: Chưa từng hối tiếc ----------
 const SINGLE_ID = "chua-tung-hoi-tiec";
+let sgPlaying = false;
+function toggleSingle() {
+  sgPlaying = !sgPlaying;
+  document.getElementById("sgAudio").innerHTML = sgPlaying
+    ? '<iframe src="https://www.youtube-nocookie.com/embed/y6sCqJKhjsc?autoplay=1&playsinline=1" allow="autoplay; encrypted-media" title="Nhạc Chưa Từng Hối Tiếc"></iframe>'
+    : "";
+  const d = document.getElementById("sgDisc");
+  if (d) d.classList.toggle("spin", sgPlaying);
+}
 function renderSingle() {
   const el = document.getElementById("single");
   if (!el) return;
+  if (!el.dataset.b) {
+    el.dataset.b = "1";
+    el.addEventListener("click", e => { if (e.target.closest("#sgDisc")) toggleSingle(); });
+  }
   const t = tracks.find(x => x.id === SINGLE_ID);
   if (!t) { el.style.display = "none"; return; }
   el.style.display = "";
@@ -1141,7 +1159,7 @@ function renderSingle() {
     </div>
     <div class="sg-wrap">
       <div class="sg-cover">
-        <div class="sg-disc"></div>
+        <button class="sg-disc${sgPlaying ? " spin" : ""}" id="sgDisc" type="button" aria-label="Phát hoặc dừng nhạc"></button>
         ${cover ? `<img src="${cover}" alt="Bìa Chưa Từng Hối Tiếc">` : `<div class="sg-ph"></div>`}
       </div>
       <div class="sg-info">
@@ -1153,7 +1171,8 @@ function renderSingle() {
         <div class="sg-rk">${Object.entries(CHARTS).map(([k, name]) => `<div><small>${name}</small><b>${rkShow(k)}</b></div>`).join("")}</div>
         <div class="sg-links">${links}</div>
       </div>
-    </div>`;
+    </div>
+`;
 }
 
 // ---------- Theo dõi bình chọn WeYoung (số liệu do fan nhập qua form) ----------
