@@ -267,13 +267,14 @@
   .sg-rk b { font-size: 16px; color: #fff6dc; }
   .sg-links { display: flex; flex-wrap: wrap; gap: 8px; }
   .sg-disc { cursor: pointer; border: 0; padding: 0; }
-  .sg-arm { position: absolute; z-index: 3; left: -62px; top: 19px; width: 150px; height: 6px; border-radius: 3px;
-    background: linear-gradient(90deg, #e9edf1, #8c96a0); transform-origin: 6px 3px; transform: rotate(-12deg);
+  .sg-arm { position: absolute; z-index: 3; left: -56px; top: 19px; width: 70px; height: 6px; border-radius: 3px;
+    background: linear-gradient(90deg, #e9edf1, #8c96a0); transform-origin: 6px 3px; transform: rotate(-35deg);
     transition: transform .8s ease; cursor: pointer; }
   .sg-arm::before { content: ""; position: absolute; left: -2px; top: -5px; width: 16px; height: 16px; border-radius: 50%;
     background: radial-gradient(circle, #f4f6f8, #7d8792); }
   .sg-arm::after { content: ""; position: absolute; right: -6px; top: -2px; width: 12px; height: 10px; border-radius: 3px; background: #aeb7c0; }
-  .sg-arm.down { transform: rotate(11deg); }
+  .sg-arm.down { transform: rotate(46deg); }
+  .sg-cover { cursor: pointer; }
   .sg-hint { margin-left: 60px; font-size: 13px; font-weight: 800; color: #d9b76a; letter-spacing: .04em; animation: sgBlink 2.4s ease-in-out infinite; }
   @keyframes sgBlink { 50% { opacity: .45; } }
   .sg-disc.spin { animation: sgSpin 4s linear infinite; }
@@ -1150,7 +1151,7 @@ function renderSingle() {
   if (!el) return;
   if (!el.dataset.b) {
     el.dataset.b = "1";
-    el.addEventListener("click", e => { if (e.target.closest("#sgDisc, #sgArm")) toggleSingle(); });
+    el.addEventListener("click", e => { if (e.target.closest(".sg-cover")) toggleSingle(); });
   }
   const t = tracks.find(x => x.id === SINGLE_ID);
   if (!t) { el.style.display = "none"; return; }
