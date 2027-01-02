@@ -892,7 +892,7 @@ function renderChartMain() {
 }
 function renderTable() {
   const head = `<tr><th>Bài hát</th><th>YouTube</th><th>+1 giờ</th><th>Spotify</th><th>+1 ngày</th></tr>`;
-  const rows = tracks.map(t => {
+  const rows = tracks.filter(t => t.role !== "EP").map(t => { // bảng bài hát: bỏ dòng EP (không phải bài)
     const [yc, yd] = ytLatest(t.id);
     const [sc, sd] = latestDelta(streamPts(t.id));
     const cov = coverOf(t.id);
